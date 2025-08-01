@@ -1,0 +1,26 @@
+gui:
+  # メインパネルの幅・高さの比率
+  sidePanelWidth: 0.2        # 左サイドパネルの幅（0.0〜1.0）
+  mainPanelSplitMode: "vertical"  # "vertical" か "horizontal"
+  mainPanelSplitRatio: 0.7    # メインパネルの分割比率（0.0〜1.0）
+  showCommandLog: false
+  activeBorderColor:
+    - "#82aaff"             # アクティブ枠
+    - bold
+  inactiveBorderColor:
+    - "#3e4451"             # 非アクティブ枠
+  selectedLineBgColor:
+    - "#1b2b34"             # 選択行背景
+  optionsTextColor:
+    - "#82aaff"
+  inactiveViewSelectedLineBgColor:
+    - "#2c3e50"
+  cherryPickedCommitBgColor:
+    - "#5e81ac"
+  cherryPickedCommitFgColor:
+    - "#eceff4"
+
+git:
+  paging:
+    colorArg: always
+    pager: delta --line-numbers --paging=never --features=nightowl
