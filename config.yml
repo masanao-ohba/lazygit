@@ -1,26 +1,78 @@
 gui:
-  # メインパネルの幅・高さの比率
-  sidePanelWidth: 0.2        # 左サイドパネルの幅（0.0〜1.0）
-  mainPanelSplitMode: "vertical"  # "vertical" か "horizontal"
-  mainPanelSplitRatio: 0.7    # メインパネルの分割比率（0.0〜1.0）
+  sidePanelWidth: 0.2
+  mainPanelSplitMode: vertical
   showCommandLog: false
-  activeBorderColor:
-    - "#82aaff"             # アクティブ枠
-    - bold
-  inactiveBorderColor:
-    - "#3e4451"             # 非アクティブ枠
-  selectedLineBgColor:
-    - "#1b2b34"             # 選択行背景
-  optionsTextColor:
-    - "#82aaff"
-  inactiveViewSelectedLineBgColor:
-    - "#2c3e50"
-  cherryPickedCommitBgColor:
-    - "#5e81ac"
-  cherryPickedCommitFgColor:
-    - "#eceff4"
-
+  expandFocusedSidePanel: true
+  expandedSidePanelWeight: 3
+  theme:
+    activeBorderColor:
+      - "#82aaff"
+      - bold
+    inactiveBorderColor:
+      - "#3e4451"
+    selectedLineBgColor:
+      - "#203036"
+    optionsTextColor:
+      - "#82aaff"
+    inactiveViewSelectedLineBgColor:
+      - "#2c3e50"
+    cherryPickedCommitBgColor:
+      - "#5e81ac"
+    cherryPickedCommitFgColor:
+      - "#eceff4"
+    unstagedChangesColor:
+      - "#d17866"
 git:
-  paging:
-    colorArg: always
-    pager: delta --line-numbers --paging=never --features=nightowl
+  diffRenderers:
+    - name: unified
+      colorArg: always
+      command: "delta --line-numbers --paging=never --syntax-theme=Nord --word-diff-regex='\\S+' --max-line-distance=1.0 --minus-style='syntax #2a1010' --minus-emph-style='syntax #6e3030 bold' --plus-style='syntax #102a10' --plus-emph-style='syntax #306e30 bold'"
+    - name: side-by-side
+      colorArg: always
+      command: "delta --line-numbers --paging=never --features=nightowl --word-diff-regex='\\S+' --max-line-distance=1.0 --minus-style='syntax #2a1010' --minus-emph-style='syntax #6e3030 bold' --plus-style='syntax #102a10' --plus-emph-style='syntax #306e30 bold'"
+customCommands:
+  - key: "<c-v>"
+    context: "files"
+    description: "diffview: working tree (unstaged + staged) in nvim"
+    command: nvim -c "set diffopt+=iwhiteall" -c "DiffviewOpen"
+    output: terminal
+  - key: "<c-v>"
+    context: "localBranches"
+    description: "diffview: <branch>...HEAD in nvim"
+    prompts:
+      - type: "input"
+        title: "Diffview range"
+        key: "Range"
+        initialValue: "{{.SelectedLocalBranch.Name}}...HEAD"
+    command: nvim -c "set diffopt+=iwhiteall" -c "DiffviewOpen {{.Form.Range}}"
+    output: terminal
+  - key: "<c-v>"
+    context: "commits,reflogCommits"
+    description: "diffview: <commit>...HEAD in nvim"
+    prompts:
+      - type: "input"
+        title: "Diffview range"
+        key: "Range"
+        initialValue: "{{.SelectedCommit.Hash}}...HEAD"
+    command: nvim -c "set diffopt+=iwhiteall" -c "DiffviewOpen {{.Form.Range}}"
+    output: terminal
+  - key: "<c-v>"
+    context: "tags"
+    description: "diffview: <tag>...HEAD in nvim"
+    prompts:
+      - type: "input"
+        title: "Diffview range"
+        key: "Range"
+        initialValue: "{{.SelectedTag.Name}}...HEAD"
+    command: nvim -c "set diffopt+=iwhiteall" -c "DiffviewOpen {{.Form.Range}}"
+    output: terminal
+  - key: "<c-v>"
+    context: "remoteBranches"
+    description: "diffview: <remote>/<branch>...HEAD in nvim"
+    prompts:
+      - type: "input"
+        title: "Diffview range"
+        key: "Range"
+        initialValue: "{{.SelectedRemoteBranch.RemoteName}}/{{.SelectedRemoteBranch.Name}}...HEAD"
+    command: nvim -c "set diffopt+=iwhiteall" -c "DiffviewOpen {{.Form.Range}}"
+    output: terminal
