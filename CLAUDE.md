@@ -12,6 +12,7 @@ It is the `.config/lazygit` submodule of `~/.dotfiles`. `install.sh` links it as
 
 - `config.yml` - User configuration (GUI appearance, git behavior, custom commands)
 - `state.yml` - Runtime state maintained by lazygit (recent repos, preferences, history); git-ignored
+- `state.yml.lock` - Lock file lazygit creates whenever it reads or writes `state.yml`, and never deletes; git-ignored
 - `github_pull_requests.json` - GitHub PR cache maintained by lazygit (do not edit); git-ignored
 
 ## Configuration Architecture
