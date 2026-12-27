@@ -47,7 +47,7 @@ Unknown keys are silently ignored by lazygit. Check key names against the schema
 1. `unified` (default) - delta with `--syntax-theme=Nord`
 2. `side-by-side` - delta with `--features=nightowl` (defined in `~/.gitconfig`: side-by-side + Nord theme)
 
-The main panel is split top/bottom (`gui.mainPanelSplitMode: vertical`) when a file has both unstaged (top) and staged (bottom) changes; both panes use the current renderer.
+The main panel is split top/bottom (`gui.mainPanelSplitMode: vertical`) when a file has both unstaged (top) and staged (bottom) changes; both panes use the current renderer. In the files panel this split requires `gui.separateStagedAndUnstagedFiles: false`: with the default `true` (since v0.69.0), staged and unstaged files are listed in separate sections and the main panel shows only the selected section's changes.
 
 ### Delta Integration
 

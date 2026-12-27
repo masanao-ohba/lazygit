@@ -1,6 +1,7 @@
 gui:
   sidePanelWidth: 0.2
   mainPanelSplitMode: vertical
+  separateStagedAndUnstagedFiles: false
   showCommandLog: false
   expandFocusedSidePanel: true
   expandedSidePanelWeight: 3
